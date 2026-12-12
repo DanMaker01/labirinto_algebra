@@ -109,8 +109,8 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--
 .fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:5}.fab button{width:48px;height:48px;padding:0;border-radius:50%;font-size:20px;box-shadow:0 2px 8px #0003}
 </style>
 <div class="tabs" role="tablist">
- <button role="tab" data-t="fix" aria-selected="true">Pontos fixos de cada simetria</button>
- <button role="tab" data-t="cls" aria-selected="false">Todas as classes</button>
+ <button role="tab" data-t="cls" aria-selected="true">Todas as classes</button>
+ <button role="tab" data-t="fix" aria-selected="false">Pontos fixos de cada simetria</button>
  <button role="tab" data-t="map" aria-selected="false">Montar mapa</button>
  <button role="tab" data-t="play" aria-selected="false">Jogar</button>
 </div>
@@ -126,7 +126,7 @@ const fmt=b=>b.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const key=x=>String.fromCharCode(...x.map(v=>65+v));
 const apply=(p,x)=>{const b=[];x.forEach((v,i)=>b[p[i]]=v);return b};
 const reduce=false;
-let mode='Q',n=3,k=2,G=[],a=[],hist=[],gens=[],tab='fix',job=0,busy=false;
+let mode='Q',n=3,k=2,G=[],a=[],hist=[],gens=[],tab='cls',job=0,busy=false;
 const P=()=>mode==='Q'?n*n:n;
 // grupo
 function build(){
