@@ -74,8 +74,16 @@ header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content
 .fix .hd svg{width:110px;aspect-ratio:1;display:block}
 .prog{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}.bar{flex:1 1 200px;height:8px;background:var(--sea);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--mg)}
 select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--ln);background:var(--land);color:var(--ink);padding:0 10px}
-.gd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,220px) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:1000px){.gd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board{grid-column:1/-1}}@media(max-width:560px){.gd{grid-template-columns:minmax(0,1fr)}}
+.ed{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,250px);gap:18px;align-items:start}
+@media(max-width:1100px){.ed{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.ed .lib{grid-column:1/-1}}@media(max-width:640px){.ed{grid-template-columns:minmax(0,1fr)}.canvas{order:-1}}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px}.toolbar button{min-height:40px;font-size:13px;display:flex;justify-content:space-between;align-items:center;padding:0 10px}
+.ed .lib .ll{max-height:70vh}.li{cursor:pointer}.li:hover{border-color:var(--ink)}
+.chs{position:fixed;z-index:30;background:var(--land);border:1.5px solid var(--ink);border-radius:14px;box-shadow:0 10px 30px #0005;padding:12px;max-height:430px;display:flex;flex-direction:column;gap:8px}
+.chh{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.chh .mut{font-size:12px;flex:1 1 100%;order:3}.chh .x{margin-left:auto;min-height:36px;width:36px;padding:0;font-size:20px}
+.chl{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));grid-auto-rows:max-content;gap:6px;overflow:auto;min-height:0;flex:1}.chl button{height:auto;padding:4px;display:flex;flex-direction:column;gap:2px;font-size:11px;align-items:stretch}.chl svg{width:100%;height:auto;min-height:60px;display:block}.chl b{color:var(--mg)}.chs .more{min-height:36px}
+.gg.tool-paint .cell{cursor:copy}.gg.tool-erase .cell{cursor:not-allowed}.gg.tool-pick .cell{cursor:crosshair}.gg.tool-move .cell.full{cursor:grab}
+.cell.full{border:0;background:var(--land)}.cell.pv{opacity:.55;outline:2px solid #d6127e;outline-offset:-2px}.gg{touch-action:none;user-select:none}
+
 #gq{font:inherit;font-size:16px;width:100%;min-height:44px;border:1.5px solid var(--ln);border-radius:10px;background:var(--land);color:var(--ink);padding:0 12px;margin:6px 0}
 .ll{max-height:560px;overflow:auto;display:grid;gap:6px}
 .li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center;padding:4px;border:1.5px solid var(--ln);border-radius:10px;font-size:12px;line-height:1.3;cursor:grab;background:var(--land)}
@@ -92,7 +100,11 @@ select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--
 #gp svg{transform-origin:50% 50%}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ll2 .li{margin-bottom:0}.ll details>.more{width:100%;min-height:36px;margin:4px 0 8px;font-size:13px}
-.fixd{margin:4px 0 8px}.fixd summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.flt select{width:100%}
+.fixd{margin:4px 0 8px}.fixd summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}.flt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.flt select{width:100%;font-size:14px}
+.no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--land);font-size:13px;margin-right:8px}
+.mini{margin:8px 0}.mini summary{cursor:pointer;font-size:14px;color:var(--mut);font-weight:600;padding:4px 0}
+.syms.sm{gap:4px;margin:8px 0}.syms.sm button{min-height:36px;min-width:0;padding:0 10px;font-size:13px}
+#gp-h{font-size:13px;margin:6px 0 0}#exd{margin:8px 0}
 .chips2{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chips2 button{min-height:34px;padding:0 9px;font-size:13px}
 .fxrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;margin-top:4px;align-items:start}#fxg{width:120px;display:block;cursor:pointer}.pre{display:flex;flex-wrap:wrap;gap:4px}.pre button{min-height:32px;padding:0 8px;font-size:12px}.fixd button{min-height:36px;font-size:13px;margin-top:6px}
 #gp{cursor:pointer}
@@ -216,51 +228,59 @@ function graph(){
  $('gens').innerHTML=`<span class="mut">${SIM.N.length} configurações na órbita. Arestas:</span>`+G.slice(1).map((g,j)=>`<button data-gen="${j+1}" aria-pressed="${gens.includes(j+1)}"><i style="background:${pal(j+1)}"></i>${g.nm}</button>`).join('');
  loop()}
 // grade de padrões: modo Montar (biblioteca → padrão → mapa) e modo Jogar
-const GD={em:'paint',lj:0,rows:4,cols:4,cells:[],sel:null,ctx:'',view:'build',fix:[],flt:{w:'',o:'',inv:[]}};
+const GD={tool:'paint',em:'paint',lj:0,rows:4,cols:4,cells:[],sel:null,ctx:'',view:'build',fix:[],flt:{w:'',o:'',inv:[]}};
 const ukey=()=>'burnside-uso-'+mode+n+'-'+k;
 function usage(){try{return JSON.parse(localStorage.getItem(ukey())||'{}')}catch(e){return GD.mem||(GD.mem={})}}
 function bump(x){const u=usage(),c=key(canon(x));u[c]=(u[c]||0)+1;try{localStorage.setItem(ukey(),JSON.stringify(u))}catch(e){GD.mem=u}}
 function desc(x){const s=stab(x);return `peso ${x.filter(Boolean).length} · órbita ${G.length/s.length} · {${s.map(g=>g.nm).join(', ')}}`}
 function symT(g){const t=(g.phi||0)*Math.PI/90;return g.phi!=null?`matrix(${Math.cos(t)},${Math.sin(t)},${Math.sin(t)},${-Math.cos(t)},0,0)`:`rotate(${g.rot>180?g.rot-360:g.rot}deg)`}
-function ctxGrd(){const c=mode+n+k;if(GD.ctx!==c){GD.ctx=c;GD.cells=Array(GD.rows*GD.cols).fill(null);GD.sel=null;GD.fix=Array(P()).fill(null);GD.flt={w:'',o:'',inv:[]};GM.start=GM.goal=GM.pos=null}
- if(!GD.sel)GD.sel=canon(a)}
+function ctxGrd(){const c=mode+n+k;if(GD.ctx!==c){GD.ctx=c;GD.cells=Array(GD.rows*GD.cols).fill(null);GD.fix=canon(a);GD.flt={w:'',o:'',inv:[]};GM.start=GM.goal=GM.pos=null}
+}
+const full=()=>GD.fix.every(v=>v!=null),brushX=()=>GD.fix.map(v=>v||0),effFix=()=>full()?GD.fix.map(()=>null):GD.fix;
 function tGrd(){ctxGrd();
  const st=(id,lab,v)=>`<div class="step">${lab} <button data-gst="${id}" data-d="-1" aria-label="Menos ${lab}">−</button><b>${v}</b><button data-gst="${id}" data-d="1" aria-label="Mais ${lab}">+</button></div>`;
- return `<div class="gd">
- <div class="lib"><h2>Padrões únicos</h2>
-  <div class="flt">
-   <label>Peso<select id="fw"><option value="">todos</option>${[...Array(P()+1)].map((_,w)=>`<option${String(w)===GD.flt.w?' selected':''}>${w}</option>`).join('')}</select></label>
-   <label>Órbita<select id="fo"><option value="">todas</option>${[...new Set(G.map((_,i)=>G.length/(i+1)).filter(Number.isInteger))].filter(o=>G.length%o===0).sort((p,q)=>p-q).map(o=>`<option${String(o)===GD.flt.o?' selected':''}>${o}</option>`).join('')}</select></label>
-  </div>
-  <div class="mut" style="margin-top:6px">Invariante por</div>
-  <div class="chips2">${G.slice(1).map((g,j)=>`<button data-inv="${j+1}" aria-pressed="${GD.flt.inv.includes(j+1)}">${g.nm}</button>`).join('')}</div>
-  <p class="mut" id="gl-s"></p><div class="ll" id="gl"></div></div>
- <div class="pick"><h2>Padrão</h2>
+ const inv=GD.flt.inv.length,pre=(a,b)=>`<button data-pre="${a}">${b}</button>`,T=[['paint','Pincel','B'],['erase','Borracha','E'],['pick','Conta-gotas','I'],['move','Mover','M']];
+ return `<div class="ed">
+ <aside class="brush">
+  <div class="toolbar" role="toolbar" aria-label="Ferramentas">${T.map(([id,nm,kb])=>`<button data-tool="${id}" aria-pressed="${GD.tool===id}" title="${nm} (${kb})">${nm} <kbd>${kb}</kbd></button>`).join('')}</div>
+  <h2>Pincel</h2>
+  <div class="big" id="gp"></div>
   <p class="mut" id="gp-h"></p>
-  <div class="drag big" id="gp"></div>
-  <p class="mut" id="gp-d"></p>
-  <div class="syms">${G.map((g,i)=>`<button data-gg="${i}" title="${g.d}">${g.nm}</button>`).join('')}</div>
-  <div class="mut" style="margin:10px 0 4px">Valores</div><div class="pre"><button data-pt="inv">Inverter</button><button data-pt="all">Tudo 1</button><button data-pt="none">Tudo 0</button></div>
-  <div class="mut" style="margin:10px 0 4px">Posições fixas <span>(filtram a biblioteca)</span></div><div class="pre"><button data-pre="all">Fixar todas</button>${mode==='Q'?`<button data-pre="row0">Linha central = 0</button><button data-pre="col0">Coluna central = 0</button><button data-pre="brd0">Borda = 0</button><button data-pre="brd1">Borda = 1</button><button data-pre="ctr1">Centro = 1</button><button data-pre="ctr0">Centro = 0</button>`:''}<button data-pre="f1">Livres = 1</button><button data-pre="f0">Livres = 0</button><button data-pre="n1">Não-1 = 0</button><button data-pre="n0">Não-0 = 1</button><button data-pre="inv">Inverter 0↔1</button><button data-pre="fx">Fixas ↔ livres</button><button data-pre="clr">Soltar todas</button></div></div>
- <div class="board"><div class="ctl">${st('r','linhas',GD.rows)}${st('c','colunas',GD.cols)}<button id="gclr">Esvaziar</button></div>
-  <p class="mut">Arraste um padrão para uma casa, ou clique numa casa vazia. Arraste um ladrilho para mover; solte fora para apagar. Casa vazia = matriz de zeros.</p>
-  <div class="gg" id="gg" style="grid-template-columns:repeat(${GD.cols},minmax(0,1fr))">${GD.cells.map((x,i)=>`<div class="cell${x?' drag':''}" data-cell="${i}">${x?thumbC(x):''}</div>`).join('')}</div>
-  <details id="exd"><summary><b>Exportar mapa</b></summary><div class="tools"><button id="ex-t">Copiar texto</button><button id="ex-j">Copiar JSON</button></div><textarea id="ex" readonly rows="8"></textarea></details></div></div>`}
+  <div class="syms sm">${G.map((g,i)=>`<button data-gg="${i}" title="${g.d}">${g.nm}</button>`).join('')}</div>
+  <p class="mut" style="margin:2px 0 6px;font-size:12px"><kbd>R</kbd> gira · <kbd>F</kbd> espelha · <kbd>X</kbd> inverte</p>
+  <div class="pre"><button data-pt="inv">Inverter</button><button data-pt="none">Tudo 0</button><button data-pt="all">Tudo 1</button><button data-pt="free">Tudo livre</button></div>
+  <details class="mini"><summary>Posições fixas (filtram os padrões)</summary>
+   <p class="mut" style="font-size:12px;margin:2px 0 6px">Clique numa célula do pincel: livre → 0 → 1.</p>
+   <div class="pre">${pre('clr','Soltar fixas')}${pre('all','Fixar todas')}${pre('fx','Fixas ↔ livres')}${pre('inv','Inverter fixas')}${pre('f1','Livres = 1')}${pre('f0','Livres = 0')}${pre('n1','Não-1 = 0')}${pre('n0','Não-0 = 1')}${mode==='Q'?pre('row0','Linha central = 0')+pre('col0','Coluna central = 0')+pre('brd0','Borda = 0')+pre('brd1','Borda = 1')+pre('ctr0','Centro = 0')+pre('ctr1','Centro = 1'):''}</div></details>
+ </aside>
+ <section class="canvas">
+  <div class="ctl">${st('r','linhas',GD.rows)}${st('c','colunas',GD.cols)}<button id="gclr">Esvaziar</button><button id="exb" aria-pressed="false">Exportar</button></div>
+  <div id="exd" hidden><div class="tools"><button id="ex-t">Copiar texto</button><button id="ex-j">Copiar JSON</button></div><textarea id="ex" readonly rows="6"></textarea></div>
+  <div class="gg tool-${GD.tool}" id="gg" style="grid-template-columns:repeat(${GD.cols},minmax(0,1fr))">${GD.cells.map((x,i)=>`<div class="cell${x?' full':''}" data-cell="${i}">${x?thumbC(x):''}</div>`).join('')}</div>
+  <p class="mut" id="tool-h"></p>
+ </section>
+ <aside class="lib"><h2>Padrões</h2>
+  <div class="flt">
+   <select id="fw" aria-label="Peso"><option value="">Peso</option>${[...Array(P()+1)].map((_,w)=>P()-w).map(w=>`<option value="${w}"${String(w)===GD.flt.w?' selected':''}>Peso ${w}</option>`).join('')}</select>
+   <select id="fo" aria-label="Órbita"><option value="">Órbita</option>${[...new Set(G.map((_,i)=>G.length/(i+1)).filter(Number.isInteger))].sort((p,q)=>p-q).map(o=>`<option value="${o}"${String(o)===GD.flt.o?' selected':''}>Órbita ${o}</option>`).join('')}</select>
+  </div>
+  <details class="mini"${inv?' open':''}><summary>Invariante por${inv?` (${inv})`:''}</summary><div class="chips2">${G.slice(1).map((g,j)=>`<button data-inv="${j+1}" aria-pressed="${GD.flt.inv.includes(j+1)}">${g.nm}</button>`).join('')}</div></details>
+  <p class="mut" id="gl-s"></p><div class="ll" id="gl"></div></aside></div>`}
 // ---- biblioteca: um gerador por peso, carregados em rodízio ----
 function* combos(N,m){if(m>N||m<0)return;const c=[...Array(m).keys()];while(true){yield c;let i=m-1;while(i>=0&&c[i]===N-m+i)i--;if(i<0)return;c[i]++;for(let j=i+1;j<m;j++)c[j]=c[j-1]+1}}
-function* genW(w){
- const L=P(),F=GD.fix,free=[],f1=F.filter(v=>v===1).length,m=w-f1,cons=F.some(v=>v!=null),seen=new Set(),inv=G.map(g=>{const v=[];g.p.forEach((t,i)=>v[t]=i);return v});
+function* genW(w,F=effFix()){
+ const L=P(),free=[],f1=F.filter(v=>v>0).length,m=w-f1,cons=F.some(v=>v!=null),seen=new Set(),inv=G.map(g=>{const v=[];g.p.forEach((t,i)=>v[t]=i);return v});
  F.forEach((v,i)=>{if(v==null)free.push(i)});
  const isRep=x=>{for(const iv of inv){let d=0;for(let j=0;j<L&&!d;j++)d=x[iv[j]]-x[j];if(d<0)return false}return true};
  for(const cb of combos(free.length,m)){const t=Array(m).fill(1);
-  while(true){const x=Array(L).fill(0);F.forEach((v,i)=>{if(v===1)x[i]=1});cb.forEach((ci,j)=>x[free[ci]]=t[j]);
+  while(true){const x=Array(L).fill(0);F.forEach((v,i)=>{if(v>0)x[i]=v});cb.forEach((ci,j)=>x[free[ci]]=t[j]);
    if(cons){const c=key(canon(x));if(!seen.has(c)){seen.add(c);yield x}}else if(isRep(x))yield x;
    let j=0;while(j<m){if(++t[j]<k)break;t[j]=1;j++}if(j===m)break}}}
 function libStart(){
  const my=++GD.lj,F=GD.flt,el=$('gl'),ok=x=>{const s=stab(x);if(F.o&&G.length/s.length!==+F.o)return false;return F.inv.every(i=>s.includes(G[i]))};
- el.innerHTML='';GD.items=[];const L=P(),f1=GD.fix.filter(v=>v===1).length,nf=GD.fix.filter(v=>v==null).length,groups=[];
- const item=(x,c)=>{GD.items.push(x);return `<div class="li drag" data-li="${GD.items.length-1}">${thumb(x)}<span>${desc(x)}${c?` · <b>usado ${c}×</b>`:''}</span></div>`};
- const used=Object.entries(usage()).sort((p,q)=>q[1]-p[1]).map(([s,c])=>({x:[...s].map(ch=>ch.charCodeAt(0)-65),c})).filter(o=>o.x.length===L&&ok(o.x)&&(F.w===''||o.x.filter(Boolean).length===+F.w)&&GD.fix.every((v,i)=>v==null||(v?o.x[i]>0:o.x[i]===0)));
+ el.innerHTML='';GD.items=[];const L=P(),FF=effFix(),f1=FF.filter(v=>v>0).length,nf=FF.filter(v=>v==null).length,groups=[];
+ const item=(x,c)=>{GD.items.push(x);return `<div class="li" data-li="${GD.items.length-1}">${thumb(x)}<span>${desc(x)}${c?` · <b>usado ${c}×</b>`:''}</span></div>`};
+ const used=Object.entries(usage()).sort((p,q)=>q[1]-p[1]).map(([s,c])=>({x:[...s].map(ch=>ch.charCodeAt(0)-65),c})).filter(o=>o.x.length===L&&ok(o.x)&&(F.w===''||o.x.filter(Boolean).length===+F.w)&&FF.every((v,i)=>v==null||o.x[i]===v));
  if(used.length)el.insertAdjacentHTML('beforeend',`<details open><summary>Mais usados <span class="mut">(${used.length})</span></summary><div class="ll2">${used.map(o=>item(o.x,o.c)).join('')}</div></details>`);
  GD.io?.disconnect();const io=GD.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const g=groups.find(g=>g.d===e.target);if(g&&!g.want){g.want=g.first;pump()}}),{rootMargin:'400px'});
  for(let w=f1+nf;w>=f1;w--){if(F.w!==''&&w!==+F.w)continue;const d=document.createElement('details');d.open=true;d.innerHTML=`<summary>Peso ${w} <span class="mut"></span></summary><div class="ll2"></div><button class="more">Mostrar mais</button>`;el.append(d);
@@ -276,20 +296,19 @@ function libStart(){
    if(!step)break;any=true}
   sum();if(groups.some(g=>!g.done&&g.n<g.want))setTimeout(pump,0)}
  pump()}
-function drawFix(){const s=$('gp');if(!s)return;const F=GD.fix,X=GD.sel;let h='';
- const cell=(i,x,y,w,h_,circ)=>{const v=F[i],f=v==null?(X[i]?'color-mix(in srgb,#d6127e 28%,var(--sea))':'var(--sea)'):v?'#d6127e':'#fff',sk=v===0?'#13242e':v===1?'#13242e':'var(--ln)',sw=v===0?9:v===1?3:2,cx=x+w/2,cy=y+h_/2;
-  return (circ?`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${w/2}" fill="${f}" stroke="${sk}" stroke-width="${sw}"/>`:`<rect data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h_}" rx="${Math.min(8,w/6)}" fill="${f}" stroke="${sk}" stroke-width="${sw}"/>`)+(v!=null?`<text x="${cx}" y="${cy+w*.17}" text-anchor="middle" font-weight="800" font-size="${w*.48}" fill="${v?'#fff':'#13242e'}" pointer-events="none">${v}</text>`:'')};
+function drawFix(){const s=$('gp');if(!s)return;const F=GD.fix;let h='';
+ const cell=(i,x,y,w,h_,circ)=>{const v=F[i],f=v==null?'var(--sea)':v===0?'#fff':VC[v],sk=v===0?'#13242e':v==null?'var(--ln)':'#13242e',sw=v===0?9:v==null?2:3,cx=x+w/2,cy=y+h_/2,lab=v==null?'?':v;
+  return (circ?`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${w/2}" fill="${f}" stroke="${sk}" stroke-width="${sw}"/>`:`<rect data-i="${i}" x="${x}" y="${y}" width="${w}" height="${h_}" rx="${Math.min(8,w/6)}" fill="${f}" stroke="${sk}" stroke-width="${sw}"${v==null?' stroke-dasharray="6 5"':''}/>`)+`<text x="${cx}" y="${cy+w*.17}" text-anchor="middle" font-weight="800" font-size="${w*.46}" fill="${v==null?'var(--mut)':v===0?'#13242e':'#fff'}" opacity="${v==null?.5:1}" pointer-events="none">${lab}</text>`};
  if(mode==='Q'){const w=360/n;for(let i=0;i<n*n;i++)h+=cell(i,21+(i%n)*w+3,21+((i/n)|0)*w+3,w-6,w-6)}
  else{const R=148,rr=Math.max(6,Math.min(30,340/n));h+=`<polygon points="${[...Array(n)].map((_,i)=>[200+R*Math.sin(2*Math.PI*i/n),200-R*Math.cos(2*Math.PI*i/n)].join()).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".35"/>`;for(let i=0;i<n;i++)h+=cell(i,200+R*Math.sin(2*Math.PI*i/n)-rr,200-R*Math.cos(2*Math.PI*i/n)-rr,2*rr,2*rr,true)}
- s.innerHTML=`<svg viewBox="0 0 400 400">${h}</svg>`;
- $('gp-d').textContent=desc(GD.sel);const nf=F.filter(v=>v!=null).length;
- $('gp-h').textContent=`Clique alterna livre → 0 → 1 → livre. ${nf?nf+' fixas filtram a biblioteca; ':''}as livres mostram o padrão atual em tom claro. Arraste para o mapa.`}
+ s.innerHTML=`<svg viewBox="0 0 400 400">${h}</svg>`;const nf=F.filter(v=>v==null).length;
+ $('gp-h').textContent=nf?`${nf} posições livres (?): ao pintar, você escolhe entre os padrões compatíveis.`:desc(F)}
 function wireGrd(){
  const box=$('panel');
- const lk=GD.ctx+JSON.stringify(GD.flt)+GD.fix.join();
+ const lk=GD.ctx+JSON.stringify(GD.flt)+effFix().join();
  if(GD.libKey===lk&&GD.libNode){$('gl').replaceWith(GD.libNode);$('gl-s').textContent=GD.libS||''}else{GD.libKey=lk;libStart();GD.libNode=$('gl')}
  drawFix();
- let tq;const re=()=>{clearTimeout(tq);tq=setTimeout(()=>{GD.libKey=GD.ctx+JSON.stringify(GD.flt)+GD.fix.join();libStart();GD.libNode=$('gl')},200)};
+ const setSel=x=>{const was=full();GD.fix=x.slice();drawFix();if(!was)re()};let tq;const re=()=>{clearTimeout(tq);tq=setTimeout(()=>{GD.libKey=GD.ctx+JSON.stringify(GD.flt)+effFix().join();libStart();GD.libNode=$('gl')},200)};
  $('fw').onchange=e=>{GD.flt.w=e.target.value;re()};$('fo').onchange=e=>{GD.flt.o=e.target.value;re()};
  box.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.inv,f=GD.flt;f.inv=f.inv.includes(i)?f.inv.filter(x=>x!==i):[...f.inv,i];b.setAttribute('aria-pressed',f.inv.includes(i));re()});
  box.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{const p=b.dataset.pre,m=(n/2)|0,F=GD.fix;
@@ -300,35 +319,60 @@ function wireGrd(){
   if(p==='n1')F.forEach((v,i)=>{if(v!==1)F[i]=0});if(p==='n0')F.forEach((v,i)=>{if(v!==0)F[i]=1});
   if(p==='inv')F.forEach((v,i)=>{if(v!=null)F[i]=1-v});
   if(p==='fx'){const last=GD.lastFix||F.map(()=>0);F.forEach((v,i)=>{F[i]=v==null?(last[i]??0):null})}
-  if(p==='all')F.forEach((v,i)=>F[i]=GD.sel[i]?1:0);
-  if(F.some(v=>v!=null))GD.lastFix=F.slice();F.forEach((v,i)=>{if(v!=null)GD.sel[i]=v});drawFix();re()});
- const setSel=x=>{GD.sel=x.slice();drawFix()};
+  if(p==='all')F.forEach((v,i)=>{if(v==null)F[i]=0});
+  if(F.some(v=>v!=null))GD.lastFix=F.slice();drawFix();re()});
+
  let anim=false;
- box.querySelector('.pick .syms').onclick=e=>{const t=e.target.closest('[data-gg]');if(!t||anim)return;const g=G[+t.dataset.gg],nx=apply(g.p,GD.sel),hadFix=GD.fix.some(v=>v!=null);if(hadFix){GD.fix=apply(g.p,GD.fix).map(v=>v===undefined?null:v);re()}
-  if(!g.rot&&g.phi==null){setSel(nx);return}anim=true;
-  $('gp').firstElementChild.animate([{transform:'none'},{transform:symT(g)}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{anim=false;setSel(nx)}};
- box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const p=b.dataset.pt,x=GD.sel.slice();
-  if(p==='inv')x.forEach((v,i)=>x[i]=v?0:1);if(p==='all')x.fill(1);if(p==='none')x.fill(0);let ch=false;GD.fix.forEach((v,i)=>{if(v!=null&&v!==(x[i]?1:0)){GD.fix[i]=x[i]?1:0;ch=true}});setSel(x);if(ch)re()});
+ box.querySelector('.brush .syms').onclick=e=>{const t=e.target.closest('[data-gg]');if(!t||anim)return;const g=G[+t.dataset.gg],nx=apply(g.p,GD.fix);
+  const done=()=>{GD.fix=nx;drawFix();re()};if(!g.rot&&g.phi==null){done();return}anim=true;
+  $('gp').firstElementChild.animate([{transform:'none'},{transform:symT(g)}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{anim=false;done()}};
+ box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const p=b.dataset.pt,F=GD.fix;
+  if(p==='inv')F.forEach((v,i)=>{if(v!=null)F[i]=v?0:1});if(p==='all')F.fill(1);if(p==='none')F.fill(0);if(p==='free')F.fill(null);drawFix();re()});
  $('gclr').onclick=()=>{GD.cells.fill(null);panel()};
  box.querySelectorAll('[data-gst]').forEach(b=>b.onclick=()=>{const kk=b.dataset.gst==='r'?'rows':'cols',nw=Math.min(12,Math.max(1,GD[kk]+ +b.dataset.d)),old=GD.cells,oc=GD.cols,orr=GD.rows;GD[kk]=nw;
   GD.cells=[...Array(GD.rows*GD.cols)].map((_,i)=>{const r=(i/GD.cols)|0,c=i%GD.cols;return r<orr&&c<oc?old[r*oc+c]:null});GM.start=GM.goal=GM.pos=null;panel()});
  const exp=()=>{const{M}=bigMap();$('ex').value=M.map(r=>r.join(' ')).join('\n')};
- $('exd').ontoggle=exp;const cp=(s,b)=>{navigator.clipboard?.writeText(s).then(()=>b.textContent='Copiado').catch(()=>{})};
+ $('exb').onclick=()=>{const h=!$('exd').hidden;$('exd').hidden=h;$('exb').setAttribute('aria-pressed',!h);if(!h)exp()};const cp=(s,b)=>{navigator.clipboard?.writeText(s).then(()=>b.textContent='Copiado').catch(()=>{})};
  $('ex-t').onclick=e=>{exp();cp($('ex').value,e.target)};$('ex-j').onclick=e=>{cp(JSON.stringify(bigMap().M),e.target)};
- const cellHTML=i=>{const el=document.querySelector(`[data-cell="${i}"]`),x=GD.cells[i];el.innerHTML=x?thumbC(x):'';el.classList.toggle('drag',!!x);if($('exd').open)exp();GM.start=GM.goal=GM.pos=null};
- box.querySelector('.gd').onpointerdown=e=>{const t=e.target.closest('.drag');if(!t||e.button)return;e.preventDefault();
-  const from=t.dataset.cell!=null?+t.dataset.cell:null,x=from!=null?GD.cells[from]:t.dataset.li!=null?GD.items[+t.dataset.li]:GD.sel,x0=e.clientX,y0=e.clientY,tgt=e.target;let gh=null,over=null;
-  const mv=ev=>{if(!gh&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<6)return;
-   if(!gh){gh=document.createElement('div');gh.className='ghost';gh.innerHTML=thumb(x);document.body.append(gh);t.classList.add('lift')}
-   gh.style.transform=`translate(${ev.clientX-36}px,${ev.clientY-36}px)`;
-   const c=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-cell]');if(c!==over){over?.classList.remove('hot');over=c;c?.classList.add('hot')}};
-  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);t.classList.remove('lift');over?.classList.remove('hot');
-   if(!gh){if(t.id==='gp'){const i=tgt.dataset?.i;if(i!=null){const j=+i,v=GD.fix[j];GD.fix[j]=v==null?0:v===0?1:null;if(GD.fix[j]!=null)GD.sel[j]=GD.fix[j];drawFix();re()}}else setSel(x);return}
-   gh.remove();const c=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-cell]');
-   if(c){const to=+c.dataset.cell;if(from!=null){const tmp=GD.cells[to];GD.cells[to]=x;GD.cells[from]=tmp;cellHTML(from)}else{GD.cells[to]=x.slice();bump(x)}cellHTML(to)}
-   else if(from!=null){GD.cells[from]=null;cellHTML(from)}};
+ const cellHTML=i=>{const el=document.querySelector(`[data-cell="${i}"]`),x=GD.cells[i];el.innerHTML=x?thumbC(x):'';el.classList.toggle('full',!!x);el.classList.remove('pv');if(!$('exd').hidden)exp();GM.start=GM.goal=GM.pos=null};
+ const H={paint:'Pincel: clique ou arraste para pintar com o pincel.',erase:'Borracha: clique ou arraste para apagar (vira matriz de zeros).',pick:'Conta-gotas: clique num ladrilho para levá-lo ao pincel.',move:'Mover: arraste um ladrilho para outra casa (troca de lugar).'};
+ const setTool=t=>{GD.tool=t;box.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));$('gg').className='gg tool-'+t;$('tool-h').textContent=H[t]};setTool(GD.tool);
+ box.querySelector('.toolbar').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)};
+ $('gl').onclick=e=>{const t=e.target.closest('[data-li]');if(t)setSel(GD.items[+t.dataset.li])};
+ $('gp').onclick=e=>{const i=e.target.dataset?.i;if(i==null)return;const j=+i,v=GD.fix[j];GD.fix[j]=v==null?0:v<k-1?v+1:null;drawFix();re()};
+ const chooser=(i,el)=>{document.querySelector('.chs')?.remove();const F=GD.fix.slice(),ok=x=>F.every((v,j)=>v==null||x[j]===v),seen=new Set(),f1=F.filter(v=>v>0).length,nf=F.filter(v=>v==null).length;
+  function* src(){for(const[c,cnt]of Object.entries(usage()).sort((p,q)=>q[1]-p[1])){const u=[...c].map(ch=>ch.charCodeAt(0)-65);if(u.length!==P())continue;for(const g of G){const y=apply(g.p,u);if(ok(y)){seen.add(c);yield{x:y,c:cnt};break}}}
+   for(let w=f1+nf;w>=f1;w--)for(const x of genW(w,F)){const c=key(canon(x));if(!seen.has(c))yield{x:x.slice()}}}
+  const it=src(),pop=document.createElement('div'),r=el.getBoundingClientRect(),list=[];pop.className='chs';
+  pop.innerHTML=`<div class="chh"><b>Escolha o padrão</b><span class="mut">${nf} livres · mais usados primeiro, depois do maior peso ao menor</span><button class="x" aria-label="Fechar">×</button></div><div class="chl"></div><button class="more">Mais</button>`;
+  document.body.append(pop);const W=Math.min(380,innerWidth-16);pop.style.width=W+'px';pop.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left+r.width/2-W/2))+'px';pop.style.top=Math.max(8,Math.min(innerHeight-440,r.bottom+6))+'px';
+  const load=m=>{let out='',c=0,t0=performance.now();while(c<m&&performance.now()-t0<60){const q=it.next();if(q.done){pop.querySelector('.more').hidden=true;break}list.push(q.value.x);out+=`<button data-ch="${list.length-1}" title="${desc(q.value.x)}">${thumb(q.value.x)}<span>${q.value.c?`<b>${q.value.c}×</b> · `:''}peso ${q.value.x.filter(Boolean).length}</span></button>`;c++}
+   pop.querySelector('.chl').insertAdjacentHTML('beforeend',out);if(!list.length)pop.querySelector('.chl').innerHTML='<p class="mut">Nenhum padrão compatível.</p>'};
+  load(24);
+  const close=()=>{pop.remove();removeEventListener('pointerdown',out,true);removeEventListener('keydown',esc)},out=e=>{if(!pop.contains(e.target))close()},esc=e=>{if(e.key==='Escape')close()};
+  setTimeout(()=>{addEventListener('pointerdown',out,true);addEventListener('keydown',esc)});
+  pop.onclick=e=>{if(e.target.closest('.x'))return close();if(e.target.closest('.more'))return load(40);const b=e.target.closest('[data-ch]');if(!b)return;const x=list[+b.dataset.ch];GD.cells[i]=x.slice();bump(x);cellHTML(i);close()}};
+ const gg=$('gg'),at=ev=>document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#gg [data-cell]');let hov=null,stroke=false,used=false;
+ const unhov=()=>{if(hov!=null){const el=document.querySelector(`[data-cell="${hov}"]`);if(el?.classList.contains('pv'))cellHTML(hov);hov=null}};
+ const put=i=>{if(GD.tool==='paint'){if(!full())return;if(GD.cells[i]&&key(GD.cells[i])===key(GD.fix)){return}GD.cells[i]=GD.fix.slice();used=true}else if(GD.tool==='erase'){if(!GD.cells[i])return;GD.cells[i]=null}cellHTML(i)};
+ gg.onpointerdown=e=>{const c=e.target.closest('[data-cell]');if(!c||e.button)return;e.preventDefault();const i=+c.dataset.cell;hov=null;
+  if(GD.tool==='pick'){if(GD.cells[i]){setSel(GD.cells[i]);setTool('paint')}return}
+  if(GD.tool==='move'){if(!GD.cells[i])return;const x=GD.cells[i];let gh=document.createElement('div'),over=null;gh.className='ghost';gh.innerHTML=thumb(x);document.body.append(gh);c.classList.add('lift');
+   const mv=ev=>{gh.style.transform=`translate(${ev.clientX-36}px,${ev.clientY-36}px)`;const t=at(ev);if(t!==over){over?.classList.remove('hot');over=t;t?.classList.add('hot')}};mv(e);
+   const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);gh.remove();c.classList.remove('lift');over?.classList.remove('hot');const t=at(ev);
+    if(t){const to=+t.dataset.cell;const tmp=GD.cells[to];GD.cells[to]=x;GD.cells[i]=tmp;cellHTML(i);cellHTML(to)}};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);return}
+  if(GD.tool==='paint'&&!full()){chooser(i,c);return}
+  stroke=true;used=false;put(i);
+  const mv=ev=>{const t=at(ev);if(t)put(+t.dataset.cell)},up=()=>{stroke=false;if(used)bump(GD.fix);removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)};
- $('gg').onclick=e=>{const c=e.target.closest('[data-cell]');if(!c)return;const i=+c.dataset.cell;if(!GD.cells[i]){GD.cells[i]=GD.sel.slice();bump(GD.sel);cellHTML(i)}}}
+ gg.onpointermove=e=>{if(stroke||GD.tool!=='paint'||!full()||e.pointerType!=='mouse')return;const t=at(e),i=t?+t.dataset.cell:null;if(i===hov)return;unhov();if(i==null)return;hov=i;t.classList.add('pv');t.innerHTML=thumbC(GD.fix)};
+ gg.onpointerleave=unhov;
+ GD.keys=e=>{if(document.querySelector('.chs'))return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const K=e.key.toLowerCase(),tl={b:'paint',e:'erase',i:'pick',m:'move'}[K];
+  if(tl){setTool(tl);e.preventDefault();return}
+  const g=K==='r'?1:K==='f'?(mode==='Q'?4:n):null;if(g!=null){box.querySelector(`.brush [data-gg="${g}"]`)?.click();e.preventDefault();return}
+  if(K==='x'){box.querySelector('[data-pt="inv"]').click();e.preventDefault()}};
+}
 // ---- jogo ----
 const GM={start:null,goal:null,pos:null,set:'start',cam:null,path:false,msg:''};
 function bigMap(){const N=n,R=GD.rows*N,C=GD.cols*N;return{N,R,C,M:[...Array(R)].map((_,r)=>[...Array(C)].map((_,c)=>{const x=GD.cells[((r/N)|0)*GD.cols+((c/N)|0)];return x?x[(r%N)*N+c%N]:0}))}}
@@ -395,6 +439,7 @@ function move(dr,dc){
  GM.msg=t0[0]!==t1[0]||t0[1]!==t1[1]?`Atravessou da matriz (${t0[0]+1},${t0[1]+1}) para (${t1[0]+1},${t1[1]+1})`:'';
  if(GM.goal&&r===GM.goal[0]&&c===GM.goal[1])GM.msg='<b>Objetivo alcançado!</b>';
  drawPlayer(false);status()}
+addEventListener('keydown',e=>{if(tab==='map'&&GD.keys)GD.keys(e)});
 addEventListener('keydown',e=>{if(tab!=='play'||!GM.pos||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const m={arrowup:[-1,0],w:[-1,0],arrowdown:[1,0],s:[1,0],arrowleft:[0,-1],a:[0,-1],arrowright:[0,1],d:[0,1]}[e.key.toLowerCase()];if(m){e.preventDefault();move(...m)}});
 function drawGrd(){}
 // painéis
